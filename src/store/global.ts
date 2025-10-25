@@ -25,7 +25,6 @@ export class GlobalStore {
   // 可用的
   @observable isAvailable = false;
   @observable shake = false;
-  @observable isPremium = false;
   @observable isFullscreen = false;
 
   constructor() {
@@ -41,7 +40,6 @@ export class GlobalStore {
         'ignoreAppMask',
         'ignoreRectTip',
         'vibrationEnabled',
-        'isPremium',
         'isTakeCameraPhoto',
         'isFullscreen'
       ],
@@ -90,10 +88,6 @@ export class GlobalStore {
 
   @action setIsTakeCameraPhoto(value: boolean): void {
     this.isTakeCameraPhoto = value;
-  }
-
-  @action setIsPremium(value: boolean): void {
-    this.isPremium = value;
   }
 
   @action setIsFullscreen(value: boolean): void {

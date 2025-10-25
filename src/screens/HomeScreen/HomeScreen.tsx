@@ -57,20 +57,6 @@ export const HomeScreen = observer<NativeStackScreenProps<AppStackParamList, 'Ho
     };
   }, [store.shake]);
 
-  const canUseFeature = () => {
-    if (store.isPremium) {
-      return true;
-    } else {
-      props.navigation.navigate('Settings');
-      Overlay.toast({
-        preset: 'error',
-        title: t('settingsScreen.donate.needPremium'),
-        duration: 4000,
-      });
-      return false;
-    }
-  };
-
   return (
     <>
       <KeepAwake />
@@ -151,10 +137,6 @@ export const HomeScreen = observer<NativeStackScreenProps<AppStackParamList, 'Ho
                 marginLeft: 10,
               }}
               onPress={async () => {
-                if (!canUseFeature()) {
-                  return;
-                }
-
                 HapticFeedback.impact.medium();
                 await depthCameraRef.current?.takePicture({
                   original: store.isTakeCameraPhoto,
@@ -170,10 +152,6 @@ export const HomeScreen = observer<NativeStackScreenProps<AppStackParamList, 'Ho
               iconName="moon"
               text={t('homeScreen.offLight')}
               onPress={() => {
-                if (!canUseFeature()) {
-                  return;
-                }
-
                 props.navigation.navigate('AppMask');
                 HapticFeedback.impact.medium();
                 EventTracking.shared.track('screen_off');

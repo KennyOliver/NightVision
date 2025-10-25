@@ -728,8 +728,6 @@ PODS:
     - React-Core
   - RNGestureHandler (2.9.0):
     - React-Core
-  - RNIap (12.7.2):
-    - React-Core
   - RNInAppBrowser (3.7.0):
     - React-Core
   - RNLocalize (2.2.4):
@@ -832,7 +830,6 @@ DEPENDENCIES:
   - ReactCommon/turbomodule/core (from `../node_modules/react-native/ReactCommon`)
   - RNDeviceInfo (from `../node_modules/react-native-device-info`)
   - RNGestureHandler (from `../node_modules/react-native-gesture-handler`)
-  - RNIap (from `../node_modules/react-native-iap`)
   - RNInAppBrowser (from `../node_modules/react-native-inappbrowser-reborn`)
   - RNLocalize (from `../node_modules/react-native-localize`)
   - RNPermissions (from `../node_modules/react-native-permissions`)
@@ -957,8 +954,6 @@ EXTERNAL SOURCES:
     :path: "../node_modules/react-native-device-info"
   RNGestureHandler:
     :path: "../node_modules/react-native-gesture-handler"
-  RNIap:
-    :path: "../node_modules/react-native-iap"
   RNInAppBrowser:
     :path: "../node_modules/react-native-inappbrowser-reborn"
   RNLocalize:
@@ -1041,10 +1036,9 @@ SPEC CHECKSUMS:
   ReactCommon: 13b4d164055e3e3cdccfe4d6025c01632e530170
   RNDeviceInfo: 32413a6eefa0de704834b9d2afe5be596b44a66d
   RNGestureHandler: 5fe9e4f847b51d8cc9006cec6c7dc6718dd82809
-  RNIap: 048662f1e16e4345e5131d372b2eb0ba6385edff
   RNInAppBrowser: 6d3eb68d471b9834335c664704719b8be1bfdb20
   RNLocalize: eac647609b27ae9e802d306166495bf2db816e34
-  RNPermissions: 79dd47a0e7732e3f0d405bf4811f0aa05f44c844
+  RNPermissions: 9c398ee6c48ae73c3f8bc48f199e3bf0463ac7f7
   RNReactNativeHapticFeedback: f6632582d9576a7d85697902f6100b46a24d9da2
   RNReanimated: 2defe8d1077fe3ef11e81f31d2757a92712b3c59
   RNScreens: aa9dcc80713aec70ecf92ca8d4633e367a2b9826

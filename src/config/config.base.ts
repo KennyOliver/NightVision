@@ -3,7 +3,6 @@ import { appId } from '../../app.json';
 interface IBaseConfig {
   appId: string;
   email: string;
-  productId: string;
 
   appStoreUrl: {
     cn: string;
@@ -25,8 +24,6 @@ interface IBaseConfig {
 const BaseConfig: IBaseConfig = {
   appId,
   email: 'darkce97@gmail.com',
-
-  productId: 'net.darkce.nvd.premium_8',
 
   appStoreUrl: {
     cn: `https://apps.apple.com/cn/app/id${appId}`,
