@@ -1,4 +1,4 @@
-import { useMemo, useEffect, useState } from 'react';
+import { useMemo, useEffect, useState, forwardRef, useImperativeHandle } from 'react';
 import {
   StyleSheet,
   Text,
@@ -19,7 +19,6 @@ import Animated, {
 } from 'react-native-reanimated';
 
 import { useStore } from '@/store';
-import { useImperativeHandle } from 'react';
 import { useAppState } from '@/hooks';
 import { t } from '@/locales';
 import { validDistance } from './helpers';
@@ -34,8 +33,8 @@ export interface DistanceRectRef {
   setMinDistance(value: number): void;
 }
 
-export const DistanceRect = observer<DistanceRectProps, DistanceRectRef>(
-  (props, ref) => {
+export const DistanceRect = observer(
+  forwardRef<DistanceRectRef, DistanceRectProps>((props, ref) => {
     const store = useStore();
     const scale = useSharedValue(1);
     const savedScale = useSharedValue(1);
@@ -91,12 +90,11 @@ export const DistanceRect = observer<DistanceRectProps, DistanceRectRef>(
         </GestureDetector>
       </Animated.View>
     );
-  },
-  { forwardRef: true },
+  }),
 );
 
 const DistanceText = observer(
-  (_, ref: DistanceRectRef) => {
+  forwardRef<DistanceRectRef>((_, ref) => {
     const [minDistance, setMinDistance] = useState(-2);
     const [rangeTextWidth, setRangeTextWidth] = useState(50);
     const appState = useAppState();
@@ -157,8 +155,7 @@ const DistanceText = observer(
         {t('common.meter')}
       </Text>
     );
-  },
-  { forwardRef: true },
+  }),
 );
 
 const $xAxis: ViewStyle = {

@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState, useCallback } from 'react';
+import { useEffect, useRef, useState, useCallback, forwardRef } from 'react';
 import {
   Dimensions,
   Pressable,
@@ -32,8 +32,8 @@ interface DepthCameraProps {
   distanceRectVisible: boolean;
 }
 
-export const DepthCamera = observer<DepthCameraProps, DepthCameraViewRef>(
-  (props, ref) => {
+export const DepthCamera = observer(
+  forwardRef<DepthCameraViewRef, DepthCameraProps>((props, ref) => {
     const [ratio, setRatio] = useState(DEFAULT_DEPTH_CAMERA_WIDTH / DEFAULT_DEPTH_CAMERA_HEIGHT);
     const minDistanceTextRef = useRef<DistanceRectRef>(null);
     const store = useStore();
@@ -118,8 +118,7 @@ export const DepthCamera = observer<DepthCameraProps, DepthCameraViewRef>(
         </View>
       </Pressable>
     );
-  },
-  { forwardRef: true },
+  }),
 );
 
 const $depthCameraView: ViewStyle = {
